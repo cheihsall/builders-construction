@@ -54,8 +54,14 @@ Pour un verrou strict : Vercel WAF, ou un compteur partagé (Upstash/KV).
 ### Tests
 
 ```sh
-node tests/contact.test.js api/contact.js
+node tests/contact.test.js   # 22 tests — la fonction serveur
+node tests/form.test.js      # 14 tests — le gestionnaire du navigateur
 ```
 
-22 tests qui rejouent les attaques correspondantes. Aucun e-mail réel n'est
-envoyé (`fetch` est simulé).
+Le premier rejoue les attaques contre l'API (relais ouvert, XSS, injection
+d'en-tête, consentement forgé, limites de débit, fail-closed…).
+Le second vérifie la propriété la plus importante côté visiteur : **aucun
+chemin d'échec n'affiche un faux « envoyé »**, le repli est toujours proposé
+et la saisie n'est pas perdue.
+
+Aucun e-mail réel n'est envoyé : `fetch` est simulé dans les deux cas.
